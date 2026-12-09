@@ -547,7 +547,7 @@ public final class MainActivity extends Activity {
         area.addView(zoomStepper.view, spaced());
         area.addView(xStepper.view, spaced());
         area.addView(yStepper.view, spaced());
-        area.addView(label("左右・上下は、拡大して動画が枠より大きくなったときに表示する位置を動かします。", 13, MUTED), spaced());
+        area.addView(label("左右・上下で、枠の中の動画の位置を動かせます（＋で右・下へ）。2本の立ち位置や高さをそろえるのに使います。", 13, MUTED), spaced());
     }
 
     private void buildAutoSection(LinearLayout area) {

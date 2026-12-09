@@ -74,8 +74,12 @@ final class Composer {
             int scaledHeight = Math.max(1, (int) Math.round(frame.getHeight() * scale));
             int x = (panelWidth - scaledWidth) / 2;
             int y = (panelHeight - scaledHeight) / 2;
-            if (scaledWidth > panelWidth) x += (int) Math.round(Math.abs(panelWidth - scaledWidth) * layout.x / 200.0);
-            if (scaledHeight > panelHeight) y += (int) Math.round(Math.abs(panelHeight - scaledHeight) * layout.y / 200.0);
+            // Move at any zoom: when the video overflows the frame, ±100 reaches its edges;
+            // otherwise ±100 moves it by a quarter of the frame, so the two golfers can be lined up.
+            double roomX = Math.max(Math.abs(panelWidth - scaledWidth), panelWidth * 0.5);
+            double roomY = Math.max(Math.abs(panelHeight - scaledHeight), panelHeight * 0.5);
+            x += (int) Math.round(roomX * layout.x / 200.0);
+            y += (int) Math.round(roomY * layout.y / 200.0);
             canvas.save();
             canvas.clipRect(left, 0, left + panelWidth, panelHeight);
             canvas.drawBitmap(frame, null, new RectF(left + x, y, left + x + scaledWidth, y + scaledHeight), filter);
